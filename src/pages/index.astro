@@ -1,98 +1,73 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import PostListItem from '../components/PostListItem.astro';
-import { getCollection } from 'astro:content';
 import { SITE } from '../consts';
-import { sortByDateDesc } from '../utils';
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const featured = projects.filter((project) => project.data.featured);
-const posts = sortByDateDesc(await getCollection('blog', ({ data }) => !data.draft)).slice(0, 3);
-
-const personSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: SITE.name,
-  url: SITE.url,
-  email: `mailto:${SITE.email}`,
-  jobTitle: 'Software Engineering Student',
-  affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Calgary' },
-  sameAs: [SITE.github],
-};
+const projects = [
+  {
+    name: 'R&D',
+    note: 'Local-first research & work OS. Tauri / Rust / TypeScript.',
+    href: 'https://github.com/AABCEH112358/nexus-hub',
+  },
+  {
+    name: 'DFIR Investigator',
+    note: 'Multi-agent incident response with tamper-evident audit chains.',
+    href: 'https://github.com/AABCEH112358/dfir-copilot',
+  },
+  {
+    name: 'Flight Reservation System',
+    note: 'Java Swing + SQLite, 3-layer architecture.',
+    href: 'https://github.com/AABCEH112358/ensf480-flight-management-system',
+  },
+  {
+    name: 'LUP.HAUL',
+    note: 'Constraint-driven daily tracker. Vanilla JS.',
+    href: 'https://github.com/AABCEH112358/daily-tracker',
+  },
+];
 ---
 
 <BaseLayout>
-  <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-
   <div class="container">
     <section class="hero">
-      <div>
-        <p class="eyebrow">Hi, I'm</p>
-        <h1>{SITE.name}</h1>
-        <p class="lead">
-          Software Engineering student at the University of Calgary. I build <strong>local-first desktop apps</strong>, <strong>multi-agent AI systems</strong>, and small things from scratch — and write about what I learn along the way.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="/projects/">View my work</a>
-          <a class="btn" href="/resume/">Resume</a>
-          <a class="btn btn-ghost" href={SITE.github} target="_blank" rel="noopener noreferrer">
-            GitHub ↗
-          </a>
-        </div>
-      </div>
-
-      <div class="terminal" aria-label="Quick introduction in terminal style">
-        <div class="terminal-bar" aria-hidden="true">
-          <span class="terminal-dot"></span>
-          <span class="terminal-dot"></span>
-          <span class="terminal-dot"></span>
-          <span class="terminal-title">~ / anes</span>
-        </div>
-<pre class="terminal-body"><span class="cmd">~</span> whoami
-Anes Khacha
-<span class="muted">Software Engineering student · University of Calgary</span>
-
-<span class="cmd">~</span> ls interests/
-ai-agents/  local-first/  systems/  ml/
-
-<span class="cmd">~</span> cat now.txt
-Building R&amp;D — a local-first research OS</pre>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="work-heading">
-      <div class="section-head">
-        <h2 class="section-title" id="work-heading">Selected work</h2>
-        <a class="section-link" href="/projects/">All projects →</a>
-      </div>
-      <div class="project-grid">
-        {featured.map((project) => <ProjectCard project={project} />)}
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="writing-heading">
-      <div class="section-head">
-        <h2 class="section-title" id="writing-heading">Recent writing</h2>
-        <a class="section-link" href="/blog/">All writing →</a>
-      </div>
-      <div class="post-list">
-        {posts.map((post) => <PostListItem post={post} />)}
-      </div>
-    </section>
-
-    <section class="cta" aria-labelledby="contact-heading">
-      <div>
-        <h2 id="contact-heading">Let's build something together</h2>
-        <p>
-          Want to talk about a role, a project, or an idea? My inbox is always open — I'd love to
-          hear from you.
-        </p>
-      </div>
+      <p class="eyebrow"><span class="prompt" aria-hidden="true">&gt;</span> hello, world</p>
+      <h1>{SITE.name}</h1>
+      <p class="lead">
+        Software engineering student at UCalgary.<br class="br-desktop" />
+        Building local-first tools, AI agents, and systems software.
+      </p>
       <div class="actions">
-        <a class="btn btn-primary" href={`mailto:${SITE.email}`}>Email me</a>
+        <a class="btn btn-primary" href="/contact/">Contact</a>
         <a class="btn" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
+      <div class="hero-meta" aria-label="Quick details">
+        <span><span class="meta-key">loc</span> Calgary, AB</span>
+        <span><span class="meta-key">focus</span> local-first / ai-agents / systems</span>
+        <span><span class="meta-key">status</span> open to opportunities</span>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="projects-heading">
+          <span class="prompt" aria-hidden="true">#</span> projects
+        </h2>
+      </div>
+      <ul class="project-list">
+        {
+          projects.map((project) => (
+            <li class="project-row">
+              <a class="project-link" href={project.href} target="_blank" rel="noopener noreferrer">
+                <span class="project-name">{project.name}</span>
+                <span class="project-note">{project.note}</span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="all-projects" href={SITE.github} target="_blank" rel="noopener noreferrer">
+        <span class="prompt" aria-hidden="true">&gt;</span> view all projects on github
+      </a>
     </section>
   </div>
 </BaseLayout>

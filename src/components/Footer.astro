@@ -6,12 +6,10 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© {year} {SITE.name}. Built with Astro and deployed on GitHub Pages.</p>
+    <p><span class="footer-prompt" aria-hidden="true">&gt;</span> © {year} {SITE.name}</p>
     <div class="footer-links">
-      <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-      {SITE.linkedin && <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
-      <a href={`mailto:${SITE.email}`}>Email</a>
-      <a href="/rss.xml">RSS</a>
+      <a href={SITE.github} target="_blank" rel="noopener noreferrer">github</a>
+      <a href={`mailto:${SITE.email}`}>email</a>
     </div>
   </div>
 </footer>
