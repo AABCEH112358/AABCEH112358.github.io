@@ -29,6 +29,12 @@ import { SITE } from '../consts';
         <span aria-hidden="true">·</span>
         <a href={SITE.github} target="_blank" rel="noopener noreferrer">github.com/{SITE.githubHandle}</a>
         <span aria-hidden="true">·</span>
+        {SITE.linkedin && (
+          <>
+            <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span aria-hidden="true">·</span>
+          </>
+        )}
         <span>{SITE.location}</span>
       </div>
 
