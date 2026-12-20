@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, readingTime } from '../utils';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, tags } = post.data;
+const href = `/blog/${post.id}/`;
+---
+
+<article class="post-item">
+  <time class="post-date" datetime={pubDate.toISOString()}>
+    {formatDate(pubDate)}
+  </time>
+  <div>
+    <h2 class="post-title">
+      <a href={href}>{title}</a>
+    </h2>
+    <p class="post-desc">{description}</p>
+    <div class="post-meta">
+      <span>{readingTime(post.body)} min read</span>
+      {tags.map((tag) => <span>#{tag}</span>)}
+    </div>
+  </div>
+</article>

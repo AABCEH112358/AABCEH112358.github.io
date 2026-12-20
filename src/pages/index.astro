@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostListItem from '../components/PostListItem.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../consts';
+import { sortByDateDesc } from '../utils';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((project) => project.data.featured);
+const posts = sortByDateDesc(await getCollection('blog', ({ data }) => !data.draft)).slice(0, 3);
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: SITE.url,
+  email: `mailto:${SITE.email}`,
+  jobTitle: 'Software Engineering Student',
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Calgary' },
+  sameAs: [SITE.github],
+};
+---
+
+<BaseLayout>
+  <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
+  <div class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Hi, I'm</p>
+        <h1>{SITE.name}</h1>
+        <p class="lead">
+          Software Engineering student at the University of Calgary. I build <strong>local-first desktop apps</strong>, <strong>multi-agent AI systems</strong>, and small things from scratch — and write about what I learn along the way.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/projects/">View my work</a>
+          <a class="btn" href="/resume/">Resume</a>
+          <a class="btn btn-ghost" href={SITE.github} target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="terminal" aria-label="Quick introduction in terminal style">
+        <div class="terminal-bar" aria-hidden="true">
+          <span class="terminal-dot"></span>
+          <span class="terminal-dot"></span>
+          <span class="terminal-dot"></span>
+          <span class="terminal-title">~ / anes</span>
+        </div>
+<pre class="terminal-body"><span class="cmd">~</span> whoami
+Anes Khacha
+<span class="muted">Software Engineering student · University of Calgary</span>
+
+<span class="cmd">~</span> ls interests/
+ai-agents/  local-first/  systems/  ml/
+
+<span class="cmd">~</span> cat now.txt
+Building R&amp;D — a local-first research OS</pre>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="work-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="work-heading">Selected work</h2>
+        <a class="section-link" href="/projects/">All projects →</a>
+      </div>
+      <div class="project-grid">
+        {featured.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="writing-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="writing-heading">Recent writing</h2>
+        <a class="section-link" href="/blog/">All writing →</a>
+      </div>
+      <div class="post-list">
+        {posts.map((post) => <PostListItem post={post} />)}
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="contact-heading">
+      <div>
+        <h2 id="contact-heading">Let's build something together</h2>
+        <p>
+          Want to talk about a role, a project, or an idea? My inbox is always open — I'd love to
+          hear from you.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href={`mailto:${SITE.email}`}>Email me</a>
+        <a class="btn" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

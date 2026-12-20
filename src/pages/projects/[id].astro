@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, tags, year, status, repo, demo } = project.data;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={title} description={summary}>
+  <div class="container-narrow page">
+    <a class="back-link" href="/projects/">← All projects</a>
+
+    <header class="article-head">
+      <p class="eyebrow" style="margin-bottom:0.4rem">{year}{status ? ` · ${status}` : ''}</p>
+      <h1>{title}</h1>
+      <p class="article-desc">{summary}</p>
+      <div class="article-meta">
+        <ul class="tags" aria-label="Technologies">
+          {tags.map((tag) => <li class="tag">{tag}</li>)}
+        </ul>
+      </div>
+      {
+        (repo || demo) && (
+          <div class="project-links">
+            {repo && (
+              <a class="btn btn-sm btn-primary" href={repo} target="_blank" rel="noopener noreferrer">
+                View source ↗
+              </a>
+            )}
+            {demo && (
+              <a class="btn btn-sm" href={demo} target="_blank" rel="noopener noreferrer">
+                Live demo ↗
+              </a>
+            )}
+          </div>
+        )
+      }
+    </header>
+
+    <article class="prose">
+      <Content />
+    </article>
+
+    <footer class="article-footer">
+      <a class="back-link" href="/projects/" style="margin-bottom:0">← All projects</a>
+      {repo && <a class="card-link" href={repo} target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>}
+    </footer>
+  </div>
+</BaseLayout>

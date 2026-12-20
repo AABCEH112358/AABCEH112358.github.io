@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostListItem from '../../components/PostListItem.astro';
+import { getCollection } from 'astro:content';
+import { sortByDateDesc } from '../../utils';
+
+const posts = sortByDateDesc(await getCollection('blog', ({ data }) => !data.draft));
+---
+
+<BaseLayout
+  title="Writing"
+  description="Notes on software, AI agents, local-first tools, and things I'm learning — by Anes Khacha."
+>
+  <div class="container-narrow page">
+    <header class="page-head">
+      <p class="eyebrow">Notes</p>
+      <h1>Writing</h1>
+      <p>
+        Notes on software, AI agents, local-first tools, and things I'm learning along the way.
+        <a class="section-link" href="/rss.xml" style="margin-left:0.4rem">RSS ↗</a>
+      </p>
+    </header>
+
+    <div class="post-list">
+      {posts.map((post) => <PostListItem post={post} />)}
+    </div>
+  </div>
+</BaseLayout>

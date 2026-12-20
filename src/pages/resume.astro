@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout
+  title="Resume"
+  description="Resume of Anes Khacha — Software Engineering student at the University of Calgary, building local-first desktop tools and multi-agent AI systems."
+>
+  <div class="container page">
+    <div class="resume">
+      <header class="resume-top">
+        <div>
+          <p class="eyebrow">Resume</p>
+          <h1>{SITE.name}</h1>
+          <p class="resume-role">{SITE.role}</p>
+        </div>
+        <div class="actions no-print">
+          <button class="btn btn-primary btn-sm" id="print-btn" type="button">Print / Save as PDF</button>
+          <a class="btn btn-sm" href={`mailto:${SITE.email}`}>Email</a>
+          <a class="btn btn-sm btn-ghost" href={SITE.github} target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+        </div>
+      </header>
+
+      <div class="resume-contact">
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <span aria-hidden="true">·</span>
+        <a href={SITE.github} target="_blank" rel="noopener noreferrer">github.com/{SITE.githubHandle}</a>
+        <span aria-hidden="true">·</span>
+        <span>{SITE.location}</span>
+      </div>
+
+      <section class="resume-section" aria-labelledby="profile-heading">
+        <h2 id="profile-heading">Profile</h2>
+        <p>
+          Software engineering student with a focus on local-first desktop software, multi-agent AI
+          systems, and clean application architecture. I enjoy building complete products — from
+          SQLite schema and Rust backends to polished interfaces — and explaining how they work.
+        </p>
+      </section>
+
+      <section class="resume-section" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <div class="resume-entry">
+          <div class="resume-entry-head">
+            <div>
+              <h3 class="resume-entry-title">University of Calgary</h3>
+              <p class="resume-entry-sub">Software Engineering</p>
+            </div>
+            <span class="resume-entry-date">Calgary, AB</span>
+          </div>
+          <ul>
+            <li>
+              Coursework includes software engineering, data structures and algorithms, computer
+              organization, and probability and statistics for machine learning.
+            </li>
+            <li>
+              Team-based software projects using layered architectures, UML modelling, and
+              pull-request workflows.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="resume-section" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Selected Projects</h2>
+
+        <div class="resume-entry">
+          <div class="resume-entry-head">
+            <div>
+              <h3 class="resume-entry-title">
+                <a href="/projects/nexus-hub/">R&amp;D — Personal Research &amp; Work OS</a>
+              </h3>
+              <p class="resume-entry-sub">Tauri v2 · Rust · React · TypeScript · SQLite</p>
+            </div>
+            <span class="resume-entry-date">2026</span>
+          </div>
+          <ul>
+            <li>
+              Designed a local-first desktop app with a SQLite data layer, human-editable JSON
+              configs, and no accounts, paid APIs, or telemetry.
+            </li>
+            <li>
+              Built a daily cockpit, calendar, learning roadmap, library, and news reader, plus
+              whole-file sync with a row-level three-way merge across two laptops.
+            </li>
+            <li>
+              Added session check-offs based on concrete outputs and a GitHub-backed commit check
+              for daily shipped work.
+            </li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-entry-head">
+            <div>
+              <h3 class="resume-entry-title">
+                <a href="/projects/dfir-copilot/">DFIR Investigator — Multi-Agent Digital Forensics</a>
+              </h3>
+              <p class="resume-entry-sub">Python · LLM Agents · Band of Agents Hackathon 2026</p>
+            </div>
+            <span class="resume-entry-date">2026</span>
+          </div>
+          <ul>
+            <li>
+              Orchestrated five specialist agents — Liaison, Classifier, Host/Network Forensics, and
+              Captain — to investigate incidents end to end with a human in the loop.
+            </li>
+            <li>
+              Implemented a per-case SHA-256 hash-chained audit log that gives verifiable chain of
+              custody for every action, challenge, retraction, and verdict.
+            </li>
+            <li>
+              Enforced evidence-backed reporting with MITRE ATT&amp;CK technique citations and
+              adversarial review by the Captain agent.
+            </li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-entry-head">
+            <div>
+              <h3 class="resume-entry-title">
+                <a href="/projects/ensf480-flight-management-system/">Flight Reservation System</a>
+              </h3>
+              <p class="resume-entry-sub">Java Swing · SQLite · Python · ENSF 480 course project</p>
+            </div>
+            <span class="resume-entry-date">2026</span>
+          </div>
+          <ul>
+            <li>
+              Built a three-layer desktop application with Swing views, business controllers, DAO
+              persistence, and UML-documented boundaries.
+            </li>
+            <li>Integrated Python-trained machine-learning pricing predictors into the booking workflow.</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-entry-head">
+            <div>
+              <h3 class="resume-entry-title">
+                <a href="/projects/daily-tracker/">LUP.HAUL — Daily Tracker</a>
+              </h3>
+              <p class="resume-entry-sub">JavaScript · HTML · CSS</p>
+            </div>
+            <span class="resume-entry-date">2026</span>
+          </div>
+          <ul>
+            <li>
+              Designed a constraint-driven productivity app that limits users to two tasks per goal
+              per day across three life domains.
+            </li>
+            <li>
+              Implemented weekly goal cards with 7-day completion charts, a multi-day planner, and a
+              live market panel in vanilla JavaScript.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="resume-section" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Technical Skills</h2>
+        <div class="skill-grid">
+          <div>
+            <p class="skill-label">Languages</p>
+            <p>TypeScript, JavaScript, Python, Rust, C++, Java, C, SQL</p>
+          </div>
+          <div>
+            <p class="skill-label">Tools &amp; Frameworks</p>
+            <p>React, Vite, Tauri v2, Node.js, SQLite, Supabase, Git, GitHub, Linux, Jupyter</p>
+          </div>
+          <div>
+            <p class="skill-label">Focus Areas</p>
+            <p>
+              Local-first software, multi-agent AI systems, software architecture, machine learning
+              fundamentals, algorithms &amp; data structures
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="resume-section" aria-labelledby="practice-heading">
+        <h2 id="practice-heading">Practice &amp; Learning</h2>
+        <div class="resume-entry">
+          <div class="resume-entry-head">
+            <div>
+              <h3 class="resume-entry-title">
+                <a href="https://github.com/AABCEH112358/neetcode-submissions" target="_blank" rel="noopener noreferrer">
+                  NeetCode Submissions in C++
+                </a>
+              </h3>
+              <p class="resume-entry-sub">Data structures &amp; algorithms practice by pattern</p>
+            </div>
+          </div>
+        </div>
+        <div class="resume-entry">
+          <div class="resume-entry-head">
+            <div>
+              <h3 class="resume-entry-title">
+                <a href="https://github.com/AABCEH112358/makemore_aak" target="_blank" rel="noopener noreferrer">
+                  Language Models From Scratch
+                </a>
+              </h3>
+              <p class="resume-entry-sub">Bigram and MLP character-level models and a scalar autograd engine in Python notebooks</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+</script>
