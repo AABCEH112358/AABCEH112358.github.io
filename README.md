@@ -1,28 +1,23 @@
-# Anes Khacha — Personal Website
+# aneskhacha.com
 
-Minimal cyber-themed personal site built with [Astro](https://astro.build) and deployed to GitHub Pages.
+Personal site of Anes Khacha, Software Engineering student at the University of Calgary. Live at https://aneskhacha.com.
 
-**Live:** https://aabceh112358.github.io
+**At a glance:** a one-page site (research, projects, contact) plus a contact page, rebuilt and deployed to GitHub Pages by a GitHub Actions workflow on every push to `main`. Papers are served from `/papers/`.
 
-## Structure
+## Tech stack
 
-- `/` — brief intro and selected project links
-- `/contact/` — contact details
+Astro, CSS, GitHub Actions, GitHub Pages
 
-## Edit
+## Run
 
-- `src/consts.ts` — name, email, GitHub, LinkedIn, location
-- `src/pages/index.astro` — intro and project list
-- `src/pages/contact.astro` — contact page
-- `src/styles/global.css` — theme
+```bash
+npm install
+npm run dev      # local preview
+npm run build    # production build in dist/
+```
 
-## Commands
+Edit `src/consts.ts` for name and links, and `src/pages/index.astro` for the research and project lists. Papers go in `public/papers/`.
 
-| Command | Action |
-| :-- | :-- |
-| `npm install` | Install dependencies |
-| `npm run dev` | Local dev server |
-| `npm run build` | Production build to `dist/` |
-| `npm run check` | Type check |
+## Status
 
-Pushes to `main` deploy automatically via `.github/workflows/deploy.yml`.
+Live.
