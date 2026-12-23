@@ -23,7 +23,7 @@ const studies = [
     meta: 'Follow-up study · Anes Khacha',
     question: 'Does selectively bypassing the cache help real pruned neural networks, and when?',
     result: 'Across 66 configurations, pollution was mostly absent. At 98% sparsity the detector cut estimated memory access time by 18.7% and 11.8% at batch sizes 2 and 4, while compressed storage gave up to 17.3× (simulation estimates).',
-    code: 'Code coming soon',
+    codeHref: 'https://github.com/AABCEH112358/sparse-cache-bypass-research/tree/main/study2-sparse-bypass',
     ai: 'AI use: Generative AI assisted with repetitive experiment work, re-running the gradual pruning and retraining cycles across configurations and replicating earlier runs, and with brainstorming and design discussions. The research question, the experimental design decisions, the analysis and the conclusions are my own.',
     pdf: '/papers/sparse-cache-bypass.pdf',
     cover: '/covers/sparse-cache-bypass-p1.webp',
@@ -114,7 +114,10 @@ const avatar = `https://github.com/${SITE.githubHandle}.png?size=160`;
                 {s.ai && <p class="card-ai">{s.ai}</p>}
                 <p class="card-links">
                   {s.pdf && <a class="link-pill link-pill--primary" href={s.pdf}>Paper PDF</a>}
-                  <span class="card-note">{s.code}</span>
+                  {s.codeHref && (
+                    <a class="link-pill" href={s.codeHref} target="_blank" rel="noopener noreferrer">Code ↗</a>
+                  )}
+                  {s.code && <span class="card-note">{s.code}</span>}
                 </p>
               </div>
             </li>
