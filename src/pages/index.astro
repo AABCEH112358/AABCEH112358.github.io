@@ -13,6 +13,9 @@ const studies = [
     result: 'A per-instruction detector raised the reusable stream from 52.31% to 99.30% hit rate on a mixed workload, 99.6% of what a perfect oracle achieved (simulation estimates).',
     code: 'Report and code available on request',
     pdf: '',
+    cover: '/covers/study1-locality.svg',
+    coverAlt: 'Generated cover: rows of cache blocks, with reused blocks in amber',
+    tags: ['cache locality', 'ML workloads', 'simulation'],
   },
   {
     label: 'Study 2',
@@ -23,6 +26,10 @@ const studies = [
     code: 'Code coming soon',
     ai: 'AI use: Generative AI assisted with repetitive experiment work, re-running the gradual pruning and retraining cycles across configurations and replicating earlier runs, and with brainstorming and design discussions. The research question, the experimental design decisions, the analysis and the conclusions are my own.',
     pdf: '/papers/sparse-cache-bypass.pdf',
+    cover: '/covers/sparse-cache-bypass-p1.webp',
+    coverAlt: 'First page of the paper When Does Selective Cache Bypass Help Sparse Neural Network Inference?',
+    tags: ['sparse inference', 'cache bypass', 'simulation'],
+    feature: true,
   },
 ];
 
@@ -33,6 +40,8 @@ const projects = [
     note: 'Forecasts the likely hazard type behind a pipeline incident from public Canada Energy Regulator data, then suggests crews and equipment to have ready.',
     result: 'On 430 held-out incidents (2022 onward), top-1 accuracy of 36.3% vs 22.3% for the best baseline.',
     href: 'https://github.com/ovie-d/FlowLine',
+    cover: 'https://opengraph.githubassets.com/1/ovie-d/FlowLine',
+    tags: ['hackathon', 'forecasting', 'public data'],
   },
   {
     name: 'DFIR Copilot',
@@ -40,22 +49,35 @@ const projects = [
     note: 'Five AI agents investigate a security incident, and every action is written to a SHA-256 hash chain so the verdict can be checked.',
     result: 'The Captain agent rejected an unsupported persistence claim in the ransomware case, and the challenge is recorded in the audit chain.',
     href: 'https://github.com/AABCEH112358/dfir-copilot',
+    cover: 'https://opengraph.githubassets.com/1/AABCEH112358/dfir-copilot',
+    tags: ['hackathon', 'multi-agent', 'audit trail'],
   },
 ];
+
+// Study 2 (the paper) is shown first and large; Study 1 sits beside it as a summary card.
+const shelf = [...studies].sort((a, b) => Number(Boolean(b.feature)) - Number(Boolean(a.feature)));
+const paper = studies.find((s) => s.pdf)?.pdf;
+const avatar = `https://github.com/${SITE.githubHandle}.png?size=160`;
 ---
 
 <BaseLayout>
   <div class="container">
     <section class="hero">
-      <p class="eyebrow">hello, world</p>
-      <h1>{SITE.name}</h1>
+      <p class="hero-command"><span class="prompt" aria-hidden="true">$</span>whoami</p>
+      <div class="hero-id">
+        <img class="avatar" src={avatar} width="72" height="72" alt="" decoding="async" />
+        <div>
+          <p class="hero-eyebrow">hello, world</p>
+          <h1>{SITE.name}<span class="cursor" aria-hidden="true"></span></h1>
+        </div>
+      </div>
       <p class="lead">
         Third-year Software Engineering student at the University of Calgary, working on how neural
         network workloads use memory.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href="#research">Research</a>
-        <a class="btn" href="#contact">Contact</a>
+        {paper && <a class="btn btn-primary" href={paper}>Paper PDF</a>}
+        <a class="btn" href={`mailto:${SITE.email}`}>Email</a>
         <a class="btn" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
       <dl class="hero-meta" aria-label="Quick details">
@@ -66,21 +88,35 @@ const projects = [
     </section>
 
     <section class="section" id="research" aria-labelledby="research-heading">
-      <h2 class="section-title" id="research-heading">Research</h2>
-      <ol class="study-list">
+      <h2 class="section-title" id="research-heading"><span class="prompt" aria-hidden="true">$</span>research</h2>
+      <ol class="shelf shelf--research">
         {
-          studies.map((s) => (
-            <li class="card">
-              <p class="card-label">{s.label}</p>
-              <h3 class="card-title">{s.title}</h3>
-              <p class="card-meta">{s.meta}</p>
-              <p class="card-text"><strong>Question.</strong> {s.question}</p>
-              <p class="card-text"><strong>Result.</strong> {s.result}</p>
-              {s.ai && <p class="card-meta">{s.ai}</p>}
-              <p class="card-links">
-                {s.pdf && <a href={s.pdf}>Read the PDF</a>}
-                <span class="card-note">{s.code}</span>
-              </p>
+          shelf.map((s) => (
+            <li class:list={['card', { 'card--feature': s.feature }]}>
+              {s.pdf ? (
+                <a class="card-cover card-cover--paper" href={s.pdf} tabindex="-1" aria-hidden="true">
+                  <img src={s.cover} alt="" width="900" height="540" loading="lazy" decoding="async" />
+                </a>
+              ) : (
+                <div class="card-cover">
+                  <img src={s.cover} alt={s.coverAlt} width="1200" height="600" loading="lazy" decoding="async" />
+                </div>
+              )}
+              <div class="card-body">
+                <p class="card-label">{s.label}</p>
+                <h3 class="card-title">{s.title}</h3>
+                <p class="card-result"><strong>Result.</strong> {s.result}</p>
+                <ul class="tags" aria-label="Tags">
+                  {s.tags.map((t) => <li class="tag">{t}</li>)}
+                </ul>
+                <p class="card-meta">{s.meta}</p>
+                <p class="card-text"><strong>Question.</strong> {s.question}</p>
+                {s.ai && <p class="card-ai">{s.ai}</p>}
+                <p class="card-links">
+                  {s.pdf && <a class="link-pill link-pill--primary" href={s.pdf}>Paper PDF</a>}
+                  <span class="card-note">{s.code}</span>
+                </p>
+              </div>
             </li>
           ))
         }
@@ -93,17 +129,28 @@ const projects = [
     </section>
 
     <section class="section" id="projects" aria-labelledby="projects-heading">
-      <h2 class="section-title" id="projects-heading">Projects</h2>
-      <ul class="project-list">
+      <h2 class="section-title" id="projects-heading"><span class="prompt" aria-hidden="true">$</span>projects</h2>
+      <ul class="shelf">
         {
           projects.map((p) => (
             <li class="card">
-              <h3 class="card-title">
-                <a href={p.href} target="_blank" rel="noopener noreferrer">{p.name} ↗</a>
-              </h3>
-              <p class="card-meta">{p.context}</p>
-              <p class="card-text">{p.note}</p>
-              <p class="card-text"><strong>Result.</strong> {p.result}</p>
+              <a class="card-cover" href={p.href} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                <img src={p.cover} alt="" width="1200" height="600" loading="lazy" decoding="async" />
+              </a>
+              <div class="card-body">
+                <h3 class="card-title">
+                  <a href={p.href} target="_blank" rel="noopener noreferrer">{p.name} ↗</a>
+                </h3>
+                <p class="card-result"><strong>Result.</strong> {p.result}</p>
+                <ul class="tags" aria-label="Tags">
+                  {p.tags.map((t) => <li class="tag">{t}</li>)}
+                </ul>
+                <p class="card-meta">{p.context}</p>
+                <p class="card-text">{p.note}</p>
+                <p class="card-links">
+                  <a class="link-pill" href={p.href} target="_blank" rel="noopener noreferrer">Code ↗</a>
+                </p>
+              </div>
             </li>
           ))
         }
@@ -114,15 +161,17 @@ const projects = [
     </section>
 
     <section class="section" id="contact" aria-labelledby="contact-heading">
-      <h2 class="section-title" id="contact-heading">Contact</h2>
-      <p class="card-text">Open to internships, research positions and interesting projects.</p>
-      <dl class="contact-list">
-        <div><dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
-        <div><dt>GitHub</dt><dd><a href={SITE.github} target="_blank" rel="noopener noreferrer">github.com/{SITE.githubHandle}</a></dd></div>
-        {SITE.linkedin && (
-          <div><dt>LinkedIn</dt><dd><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></dd></div>
-        )}
-      </dl>
+      <h2 class="section-title" id="contact-heading"><span class="prompt" aria-hidden="true">$</span>contact</h2>
+      <div class="contact-card">
+        <p>Open to internships, research positions and interesting projects.</p>
+        <dl class="contact-list">
+          <div><dt>Email</dt><dd><a class="contact-email" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href={SITE.github} target="_blank" rel="noopener noreferrer">github.com/{SITE.githubHandle}</a></dd></div>
+          {SITE.linkedin && (
+            <div><dt>LinkedIn</dt><dd><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></dd></div>
+          )}
+        </dl>
+      </div>
     </section>
   </div>
 </BaseLayout>
